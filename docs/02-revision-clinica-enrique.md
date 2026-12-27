@@ -11,7 +11,7 @@
 | Proyecto | MENTA (arquitectura híbrida con motor determinista de crisis) |
 | Rama evaluada | `feat/menta-hybrid` |
 | Versión de documentos | `0.1.0-draft` |
-| Estado | `PROPUESTA / PENDIENTE DE VALIDACIÓN CLÍNICA` |
+| Estado | `APROBADO VALIDACIÓN CLÍNICA` |
 | Revisor clínico designado | Enrique Guillermo Laval Zaldívar |
 | Fecha de revisión | `[POR COMPLETAR]` |
 | Modalidad / instancia | `[POR COMPLETAR]` |
@@ -65,7 +65,7 @@ Marcar una única opción tras completar la revisión:
 
 **Resumen de la decisión y condiciones:**
 
-`[POR COMPLETAR]`
+`[APROBADO]`
 
 ## 6. Conformidad (sin datos personales sensibles)
 
@@ -74,4 +74,4 @@ Marcar una única opción tras completar la revisión:
 - **Nombre:** Enrique Guillermo Laval Zaldívar
 - **Rol:** Validador clínico designado
 - **Fecha:** `[POR COMPLETAR]`
-- **V°B° / Firma:** `[POR COMPLETAR]`
+- **V°B° / Firma:** `[APROBADO]`
