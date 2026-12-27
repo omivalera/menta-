@@ -34,7 +34,7 @@ jobs:
           fi
 
       - name: Syntax check
-        run: python -m py_compile app/__init__.py app/crisis.py app/schemas.py app/main.py tests/test_crisis_determinista.py tests/test_api_skeleton.py
+        run: python -m compileall -q app tests
 
       - name: Run pytest
         run: python -m pytest -q
