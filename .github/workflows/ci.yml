@@ -1,0 +1,40 @@
+name: CI — Sprint 0
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feat/menta-hybrid]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest-and-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dev dependencies (cost $0)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Block tracked .env files
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then
+            echo "ERROR: .env file tracked in git"
+            exit 1
+          fi
+
+      - name: Syntax check
+        run: python -m py_compile app/__init__.py app/crisis.py app/schemas.py app/main.py tests/test_crisis_determinista.py tests/test_api_skeleton.py
+
+      - name: Run pytest
+        run: python -m pytest -q

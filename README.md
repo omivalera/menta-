@@ -19,32 +19,63 @@ Repositorio base limpio de **MENTA** para el diseño y validación de un prototi
 .
 ├── .env.example
 ├── .gitignore
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── README.md
+├── requirements.txt
+├── requirements-dev.txt
+├── agents/
+│   └── roles/
+│       ├── dev_backend.md
+│       ├── qa_sec.md
+│       ├── risk_gate.md
+│       └── tech_lead.md
+├── app/
+│   ├── __init__.py
+│   ├── crisis.py
+│   ├── main.py
+│   └── schemas.py
 ├── docs/
 │   └── 02-revision-clinica-enrique.md
 ├── specs/
 │   ├── crisis-rules.md
 │   └── schemas.md
 └── tests/
+    ├── test_api_skeleton.py
     └── test_crisis_determinista.py
 ```
 
-| Archivo | Propósito | Estado |
+| Ruta | Propósito | Estado |
 | --- | --- | --- |
+| `agents/roles/` | Célula mínima de roles (`tech_lead`, `dev_backend`, `qa_sec`, `risk_gate`) para trabajo secuencial por turno | Activo |
+| `app/` | Esqueleto mínimo FastAPI (`GET /health`, `POST /checkins/daily`), validación Pydantic y motor determinista `app/crisis.py` | Sprint 0 (sin persistencia ni LLM) |
+| `.github/workflows/ci.yml` | Verificación en solo lectura: bloquea `.env` rastreados, revisa sintaxis y corre `pytest -q` (sin `auto-merge`) | Activo |
 | `.gitignore` | Bloquea `.env`, secretos, datos/CSV/DB y cachés de Python/Node (conserva `!.env.example`) | Activo |
 | `.env.example` | Plantilla de variables sin valores sensibles (`APP_ENV`, `DATABASE_URL`, `GEMINI_API_KEY`, `ALERT_WEBHOOK_URL`) | Activo |
 | `docs/02-revision-clinica-enrique.md` | Plantilla de acta de validación clínica sin datos personales | PROPUESTA / PENDIENTE DE VALIDACIÓN CLÍNICA |
 | `specs/schemas.md` | Contratos iniciales de datos (`initial_profile`, `daily_checkin` PHQ-9/GAD-7, `spontaneous_event`, `consent_record`, `audit_log`) | PROPUESTA / PENDIENTE DE VALIDACIÓN CLÍNICA |
 | `specs/crisis-rules.md` | Reglas deterministas de crisis y prohibición de rebaja por LLM | PROPUESTA / PENDIENTE DE VALIDACIÓN CLÍNICA |
-| `tests/test_crisis_determinista.py` | Pruebas unitarias de `evaluate_crisis` con `pytest` | Base inicial |
+| `tests/` | Pruebas unitarias de `evaluate_crisis` y contrato del esqueleto FastAPI/Pydantic | Base inicial |
 
-## Ejecución de pruebas
+## Ejecución de pruebas y servidor local
 
 No requiere credenciales ni servicios externos (costo `$0`):
 
 ```bash
-pytest -v
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
 ```
+
+Levantar el esqueleto mínimo en local:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+## Regla de corte — Sprint 0
+
+No abrir Frontend, autenticación completa ni orquestadores multi-agente hasta que un PR en `feat/menta-hybrid` hacia `main` tenga `pytest` en verde.
 
 ## Configuración local
 
